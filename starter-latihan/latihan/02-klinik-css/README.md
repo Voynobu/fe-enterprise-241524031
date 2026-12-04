@@ -45,5 +45,6 @@ Pakai DevTools (Elements → Computed, dan Layers/3D view bila perlu) untuk **me
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Kenapa elipsis tidak bekerja di dalam baris flex? *(Cek Pemahaman 3)*
 - Kenapa `z-index: 99999` tetap kalah? *(Cek Pemahaman 4)*

@@ -42,4 +42,5 @@ prefix per elemen (`['claims','detail','1']` tidak boleh mengenai `'10'`), dan p
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 6. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Setelah decline, detail sudah benar tetapi My Work belum. Apa yang terlewat? *(Cek Pemahaman 13)*

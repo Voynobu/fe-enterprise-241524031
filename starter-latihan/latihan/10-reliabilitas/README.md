@@ -42,5 +42,6 @@ static getDerivedStateFromError(error: Error) { return { error, errorId: crypto.
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - User melapor layar putih setelah deploy siang hari. Apa kemungkinan penyebabnya dan bagaimana mencegahnya? *(Cek Pemahaman 19)*
 - Kenapa request ID di pesan error menghemat waktu tim support?

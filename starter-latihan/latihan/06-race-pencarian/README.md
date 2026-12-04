@@ -49,4 +49,5 @@ Opsi B: hook `useDebouncedValue` + `useQuery({ queryKey: ['policies', term], que
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Kenapa hasil pencarian bisa tidak sesuai kata di kotak pencarian, dan apa dua perbaikannya? *(Cek Pemahaman 14)*

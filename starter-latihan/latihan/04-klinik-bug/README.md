@@ -45,4 +45,5 @@ Tulis satu kalimat: *baris mana yang salah, dan kenapa bisa begitu?* Lalu jalank
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 4. Refleksi (satu kalimat per bug)
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - A → *Cek Pemahaman 5* · B → *6* · C → *8* · D → *9* · E → *10*

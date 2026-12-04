@@ -20,10 +20,21 @@ npm run cek        # semua latihan masih ❌, itu normal
    npm run latihan -- 03             # pemeriksaan akhir: ✅ LULUS / ❌ BELUM LULUS
    ```
 4. Macet lebih dari 5 menit? Buka **Petunjuk 1**, lalu **Petunjuk 2**. Solusi dibagikan pengajar setelah sesi; bandingkan dengan jawabanmu setelah lulus.
-5. Tulis **Refleksi** 1–2 kalimat. Pertanyaannya sama dengan *Cek Pemahaman* di akhir modul.
+5. Tulis tebakan awal dan **Refleksi** (1–2 kalimat) di [`REFLEKSI.md`](REFLEKSI.md). Pertanyaannya sama dengan *Cek Pemahaman* di akhir modul.
 
 Aturan main: **jangan ubah file test** (`*.test.ts(x)`), kecuali di latihan 11 yang memang memintamu menulis test.
 Runner mendeteksi file test yang diubah dan menandai latihannya ❌.
+
+## Cara melaporkan
+1. Isi [`REFLEKSI.md`](REFLEKSI.md).
+2. Jalankan (ganti dengan nama dan NIM kamu):
+   ```bash
+   npm run laporan -- "Budi Santoso 2201234567"
+   ```
+3. Unggah file **`LAPORAN-<nama>.md`** yang terbentuk ke LMS/tugas kelas. Satu file saja.
+
+Laporan berisi status setiap latihan (✅/❌, dicek ulang saat perintah dijalankan), isi `REFLEKSI.md`, dan semua file
+yang kamu ubah. Latihan yang belum selesai tetap boleh dilaporkan.
 
 ## Perintah
 | Perintah | Kegunaan |
@@ -32,6 +43,7 @@ Runner mendeteksi file test yang diubah dan menandai latihannya ❌.
 | `npm run latihan -- NN --watch` | Mode watch selama mengerjakan |
 | `npm run latihan -- 08 --bonus` | Ikut menjalankan test bonus latihan 08 |
 | `npm run cek` | Rekap status semua latihan |
+| `npm run laporan -- "Nama NIM"` | Buat file laporan untuk dikumpulkan |
 | `npm run dev` | Buka aplikasi di browser (latihan 01, 02, 06, 07). API dipalsukan dengan MSW |
 
 ## Jadwal 6 jam

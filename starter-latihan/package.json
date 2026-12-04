@@ -14,7 +14,8 @@
     "cek": "node scripts/cek.mjs",
     "verifikasi": "node scripts/verifikasi.mjs",
     "test:shared": "vitest run src",
-    "kunci-test": "node scripts/kunci-test.mjs"
+    "kunci-test": "node scripts/kunci-test.mjs",
+    "laporan": "node scripts/laporan.mjs"
   },
   "msw": {
     "workerDirectory": [

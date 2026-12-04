@@ -41,4 +41,5 @@ Untuk input pencarian, pertimbangkan `{ replace: true }` supaya setiap huruf tid
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Dua masalah yang dialami user ketika filter disimpan di `useState`, dan kenapa URL adalah rumah yang tepat. *(Cek Pemahaman 12)*

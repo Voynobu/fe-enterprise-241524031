@@ -41,5 +41,6 @@ itu masih tanggal sebelumnya. Tanggal kalender (tanggal lahir, tanggal kejadian)
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Kenapa `new Date("2026-10-10")` bisa menampilkan 9 Oktober? *(Cek Pemahaman 21)*
 - Kenapa perhitungan uang (total, pajak, sisa limit) sebaiknya dilakukan di backend?

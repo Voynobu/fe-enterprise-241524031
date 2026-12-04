@@ -42,5 +42,6 @@ menyubmit isian? Untuk dialog, HTML punya elemen `<dialog>` dengan `showModal()`
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi (tulis 1–2 kalimat)
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Sebutkan tiga perilaku yang hilang ketika memakai `<div onClick>` sebagai tombol. *(Cek Pemahaman 1)*
 - Kenapa tombol "Batal" sempat menyubmit form, dan apa perbaikannya? *(Cek Pemahaman 2)*

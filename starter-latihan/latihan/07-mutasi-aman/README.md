@@ -48,4 +48,5 @@ Di tombol: `const current = grant.data ?? claim;` dan
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Kenapa menonaktifkan tombol saja belum cukup untuk mencegah pembayaran ganda? *(Cek Pemahaman 15)*

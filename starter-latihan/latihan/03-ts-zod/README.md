@@ -46,5 +46,6 @@ Untuk `toMessage`: `if (err instanceof ApiError) …; if (err instanceof Error) 
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - `as ClaimDetail` sudah dipakai, tetapi aplikasi tetap crash karena `null`. Kenapa TypeScript tidak menangkapnya? *(Cek Pemahaman 7)*
 - Apa bedanya `any` dan `unknown` bagi orang yang membaca kodemu enam bulan lagi?

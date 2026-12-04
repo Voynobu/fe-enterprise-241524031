@@ -38,6 +38,7 @@ export function findExercise(dir, nn) {
 
 // ---- Penjaga file test: test adalah kriteria selesai, jadi tidak boleh diubah (kecuali latihan 11) ----
 export const LOCK_FILE = path.join(ROOT, 'scripts', 'test-lock.json');
+export const STARTER_LOCK_FILE = path.join(ROOT, 'scripts', 'starter-lock.json');
 const isLockedTest = rel => /\.test\.(ts|tsx)$/.test(rel) && !rel.startsWith('11-');
 
 function walk(dir, base = dir) {
@@ -48,6 +49,12 @@ function walk(dir, base = dir) {
 }
 
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex');
+
+/** Sidik jari SEMUA file latihan (versi starter), untuk mendeteksi file yang diubah mahasiswa. */
+export function hashAll(latihanDir) {
+  const abs = path.join(ROOT, latihanDir);
+  return Object.fromEntries(walk(abs).sort().map(rel => [rel, sha(path.join(abs, rel))]));
+}
 
 export function hashTests(latihanDir) {
   const abs = path.join(ROOT, latihanDir);

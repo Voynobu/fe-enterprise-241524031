@@ -55,5 +55,6 @@ Klik ganda: `server.use(http.post('/api/claims/:id/actions/decline', async () =>
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Kenapa test sebaiknya mencari tombol dengan `getByRole`, bukan lewat class CSS? *(Cek Pemahaman 22)*
 - Mutant mana yang paling sulit ditangkap, dan kenapa?

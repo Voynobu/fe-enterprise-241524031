@@ -39,4 +39,5 @@ claim.allowedActions.map(a => <button key={a} type="button">{ACTION_UI[a].label}
 Solusi: dibagikan pengajar setelah sesi. Bandingkan dengan jawabanmu setelah lulus.
 
 ## 5. Refleksi
+Tulis jawabanmu di `REFLEKSI.md` (bagian latihan ini).
 - Admin menaikkan limit Supervisor. Kenapa front end tidak perlu diubah sama sekali? *(Cek Pemahaman 17)*

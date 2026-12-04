@@ -23,7 +23,9 @@ npm install
 npm run latihan -- 1 --watch
 ```
 
-Baca dulu [cara mengerjakan latihan](starter-latihan/README.md#cara-mengerjakan-setiap-latihan).
+Baca dulu [cara mengerjakan latihan](starter-latihan/README.md#cara-mengerjakan-setiap-latihan) dan
+[cara melaporkan](starter-latihan/README.md#cara-melaporkan): isi `REFLEKSI.md`, jalankan
+`npm run laporan -- "Nama NIM"`, lalu unggah file `LAPORAN-….md` yang terbentuk.
 
 ## Daftar latihan
 

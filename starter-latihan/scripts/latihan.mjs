@@ -69,7 +69,7 @@ if (name.startsWith('11-')) {
 }
 
 if (problems.length === 0) {
-  log(`\n✅ Latihan ${name.slice(0, 2)} LULUS. Jangan lupa tulis Refleksi di README.`);
+  log(`\n✅ Latihan ${name.slice(0, 2)} LULUS. Jangan lupa isi REFLEKSI.md.`);
   if (name.startsWith('02-')) log('   Selesaikan juga checklist manual di README (dicek di browser).');
   process.exit(0);
 }
