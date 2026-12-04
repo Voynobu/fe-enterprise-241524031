@@ -1,0 +1,6 @@
+{
+  // Jangan ubah file ini.
+  "extends": "../../tsconfig.json",
+  "include": ["./*.ts", "./*.tsx", "../../src/domain", "../../src/api", "../../src/mocks", "../../src/test"],
+  "exclude": ["../../node_modules"]
+}

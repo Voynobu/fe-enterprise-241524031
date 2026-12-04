@@ -1,0 +1,25 @@
+/* Design token: satu-satunya sumber warna, jarak, dan lapisan (z-index). */
+:root {
+  --color-text: #1f2933;
+  --color-muted: #52606d;
+  --color-border: #cbd2d9;
+  --color-surface: #ffffff;
+  --color-bg: #f5f7fa;
+  --color-primary: #1f5fbf;
+  --color-danger: #b42318;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius: 6px;
+
+  /* Skala z-index: pakai token ini, jangan angka ajaib */
+  --z-sticky: 10;
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: var(--color-text); background: var(--color-bg); }

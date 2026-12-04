@@ -1,0 +1,10 @@
+{
+  // Latihan 03 memakai pengaturan TypeScript paling ketat. Jangan ubah file ini.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["./*.ts", "../../src/domain", "../../src/api", "../../src/mocks", "../../src/test"],
+  "exclude": ["../../node_modules"]
+}

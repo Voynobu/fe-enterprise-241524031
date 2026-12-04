@@ -1,0 +1,14 @@
+{
+  "01-aksesibilitas-form/DeclineDialog.test.tsx": "f36433ce762475b1d6a61c8174467ff0c987361a7bfdb7b0c455de8a49f694ad",
+  "02-klinik-css/Dropdown.test.tsx": "1bd53b52b8174be897a429909212c25a87557fdad64922ae2ce57351f93c599f",
+  "03-ts-zod/ts-zod.test.ts": "b56c68fd171c52ef4866a526e1736de32aa4bf8138d090870278b2ab4269eb12",
+  "04-klinik-bug/klinik-bug.test.tsx": "408c2722408331c68f47fefaa50a69f5abcc1810eefca8f62a33e57727b9c9c3",
+  "05-filter-url/filter-url.test.tsx": "9e8c2efc5ba6a3adcea343f230fa1709a9adb1e9f2e402d66c98d9142bc18fae",
+  "06-race-pencarian/race.test.tsx": "326410d169285794c554df39aaaa55c99b7981d13a6f1b1d9ee751f620091667",
+  "07-mutasi-aman/mutasi.test.tsx": "44cee6a1a02b97f9a2ce02a79c446e5d8b4a608e4dfaeeac0b2d6099749eba16",
+  "08-invalidate/bonus/miniCache.bonus.test.ts": "246f24f9132496ff7e6847a2711404ef75d219e71c2a9e278e9797e6acbd1f2e",
+  "08-invalidate/invalidate.test.tsx": "234c7a80995ceb9421444d0c271379685090d4c1374ab6eaa8023affd45c6bf6",
+  "09-allowed-actions/action-bar.test.tsx": "a2976ebe14186c48f2cae52ae95908225ae30f6962d9a7736c38e049224a6881",
+  "10-reliabilitas/reliabilitas.test.tsx": "6d24c921d30248c5de858b87a503f03c18783834f4fe6edff6c46a51267c4558",
+  "12-uang-tanggal/formatters.test.ts": "8dbe83aa3edd11d283ece1aafb6dbc67d36d6a028114a1d6ca925960d5d3ed78"
+}

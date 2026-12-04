@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom", "node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@target-11": ["latihan/11-menulis-test/DeclineDialog.tsx"]
+    }
+  },
+  "include": ["src", "latihan", "scripts/*.d.ts", "vite.config.ts", "vitest.config.ts"],
+  "exclude": ["latihan/03-ts-zod", "latihan/09-allowed-actions", "solusi", ".verifikasi", "node_modules"]
+}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.verifikasi/
+.superpowers/
+.DS_Store
+starter-latihan/solusi/

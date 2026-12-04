@@ -1,0 +1,9 @@
+.btn { display: inline-block; padding: var(--space-2) var(--space-4); border-radius: var(--radius); border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; font: inherit; }
+.btn-danger { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
+.modal { border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-6); max-width: 420px; background: var(--color-surface); display: grid; gap: var(--space-3); }
+.modal::backdrop { background: rgb(0 0 0 / 0.4); }
+.modal-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.modal select, .modal input { width: 100%; padding: var(--space-2); font: inherit; }
+.modal label { display: grid; gap: var(--space-1); font-weight: 500; }
+.error { color: var(--color-danger); font-size: 0.875rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
