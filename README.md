@@ -24,8 +24,8 @@ npm run latihan -- 1 --watch
 ```
 
 Baca dulu [cara mengerjakan latihan](starter-latihan/README.md#cara-mengerjakan-setiap-latihan) dan
-[cara melaporkan](starter-latihan/README.md#cara-melaporkan): isi `REFLEKSI.md`, jalankan
-`npm run laporan -- "Nama NIM"`, lalu unggah file `LAPORAN-….md` yang terbentuk.
+[cara melaporkan](starter-latihan/README.md#cara-melaporkan): kerjakan di repo private milikmu bernama
+`fe-enterprise-<NIM>`, undang `joelianmin` sebagai collaborator, lalu push hasil `npm run laporan -- "Nama NIM"`.
 
 ## Daftar latihan
 

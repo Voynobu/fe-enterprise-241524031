@@ -26,15 +26,31 @@ Aturan main: **jangan ubah file test** (`*.test.ts(x)`), kecuali di latihan 11 y
 Runner mendeteksi file test yang diubah dan menandai latihannya ❌.
 
 ## Cara melaporkan
+
+### Sekali di awal: siapkan repo tugasmu
+1. Di GitHub, buat repo **private** baru bernama **`fe-enterprise-<NIM>`** (contoh `fe-enterprise-2201234567`).
+   Biarkan kosong (tanpa README). Nama harus persis dengan format ini supaya undanganmu diterima.
+2. Di folder hasil clone (folder `ReliableFrontEndforEnterpriseApps`), arahkan git ke repo tugasmu:
+   ```bash
+   git remote rename origin upstream
+   git remote add origin https://github.com/<username-kamu>/fe-enterprise-<NIM>.git
+   git push -u origin main
+   ```
+3. Di repo tugasmu: **Settings → Collaborators → Add people → `joelianmin`**.
+
+### Setiap kali mengumpulkan
 1. Isi [`REFLEKSI.md`](REFLEKSI.md).
-2. Jalankan (ganti dengan nama dan NIM kamu):
+2. Buat laporan lalu push (dari folder `starter-latihan`):
    ```bash
    npm run laporan -- "Budi Santoso 2201234567"
+   git add -A
+   git commit -m "Laporan latihan"
+   git push
    ```
-3. Unggah file **`LAPORAN-<nama>.md`** yang terbentuk ke LMS/tugas kelas. Satu file saja.
 
-Laporan berisi status setiap latihan (✅/❌, dicek ulang saat perintah dijalankan), isi `REFLEKSI.md`, dan semua file
-yang kamu ubah. Latihan yang belum selesai tetap boleh dilaporkan.
+Laporan (`LAPORAN-<nama>.md`) berisi status setiap latihan (✅/❌, dicek ulang saat perintah dijalankan), isi
+`REFLEKSI.md`, dan daftar file yang kamu ubah. Pengajar juga menjalankan ulang test langsung dari repomu.
+Latihan yang belum selesai tetap boleh dikumpulkan.
 
 ## Perintah
 | Perintah | Kegunaan |

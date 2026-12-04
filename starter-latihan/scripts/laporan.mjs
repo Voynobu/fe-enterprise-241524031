@@ -53,4 +53,4 @@ const out = [
 const slug = identitas.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 const file = `LAPORAN-${slug}.md`;
 fs.writeFileSync(path.join(ROOT, file), out);
-console.log(`\n${done}/${rows.length} latihan lulus. Laporan tersimpan di starter-latihan/${file}. Unggah file itu ke tugas kelas.`);
+console.log(`\n${done}/${rows.length} latihan lulus. Laporan tersimpan di starter-latihan/${file}.\nKumpulkan: git add -A && git commit -m "Laporan latihan" && git push`);
