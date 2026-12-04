@@ -1,6 +1,6 @@
 # Latihan 6 Jam — Front End Enterprise yang Andal
 
-Versi ringkas dan terarah dari 17 latihan di `Latihan Reliable_FrontEnd_Enterprise.md`: **12 latihan, 360 menit**.
+**12 latihan, 360 menit**, mengikuti modul `Reliable_FrontEnd_Enterprise.md`.
 Semua latihan ada di `starter-latihan/` (mulai dari `starter-latihan/README.md`).
 
 **Kenapa lebih efisien:** setiap latihan dimulai dari kode yang sudah rusak (tanpa setup), punya test sebagai
@@ -23,25 +23,7 @@ pembuktian (test, DevTools, Slow 3G), dan diakhiri *Refleksi* yang terhubung ke 
 | 11 | Menulis test dialog Decline | 35 | 18 | Testing Library + MSW, dinilai dengan mutant | 22 |
 | 12 | Uang, ID, tanggal | 15 | 17 | String untuk uang/ID, tanggal kalender tanpa `Date` | 21 |
 
-## Pemetaan dari latihan lama
-| Latihan lama | Menjadi | Catatan |
-|---|---|---|
-| 1, 2 | 01 | Digabung: alur decline sekaligus form-nya |
-| 3, 4, 5 | 02 | Dipadatkan menjadi tiga kasus debugging dalam satu halaman |
-| 6, 7 | 03 | Digabung |
-| 8 | 04 | Ditambah bug dari bagian 3, 5, dan 6 yang sebelumnya tidak punya latihan |
-| 9 | 05 | |
-| 10 | 08 | Inti: memakai key & invalidation; membuat cache sendiri jadi bonus |
-| 11 | 06 | |
-| 12 | 07 | Eksperimen dua browser diganti tombol "Simulasikan supervisor lain" + test |
-| 13 | 09 | |
-| 14 | — | Dikeluarkan (berlabel *lanjutan* di modul); cocok sebagai tugas mandiri |
-| 15 | 10 | |
-| 16 | — | Diganti checklist di bawah (10 menit, saat review kode) |
-| 17 | 11 | Dinilai dengan mutation testing supaya test asal-asalan tidak lulus |
-| — | 12 | Baru: bagian 17 sebelumnya tidak punya latihan |
-
-## Checklist keamanan (pengganti latihan 16, saat review kode)
+## Checklist keamanan (saat review kode)
 - [ ] Cari `dangerouslySetInnerHTML`: apakah isinya bisa berasal dari input user? Jika ya, sanitasi atau render sebagai teks.
 - [ ] Cari `localStorage`/`sessionStorage`: tidak boleh ada token. Alternatifnya pola BFF + cookie `HttpOnly`.
 - [ ] Menyembunyikan tombol bukan otorisasi: setiap aksi tetap dicek di server.
