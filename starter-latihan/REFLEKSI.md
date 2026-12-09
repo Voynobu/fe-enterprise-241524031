@@ -14,7 +14,7 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 
 ## 03 TypeScript strict + Zod
 - Tebakan awal: Error akan muncul di formatSettlement saat runtime ketika membaca '.replace()' pada nilai 'null'/'undefined', dan TypeScript tidak memperingatkan karena 'http.get<any>' + 'as ClaimDetail' membungkam pemeriksaan tipe.
-- Refleksi:
+- Refleksi: Type assertion 'as ClaimDetail' hanya memaksa tipe di waktu kompilasi tanpa memvalidasi bentuk data saat runtime, sehingga nilai 'null' atau field yang salah ketik dari backend tetap lolos dan memicu crash. Tipe 'unknown' memaksa pembaca dan pemanggil memeriksa jenis error/data secara eksplisit sebelum dipakai, sedangkan 'any' mematikan seluruh perlindungan tipe.
 
 ## 04 Klinik bug JS/React
 - Tebakan awal: A merender angka '0' dari '0 && ...'; B memutasi props 'claims' dengan '.sort()'; C langsung mengembalikan hasil sebelum 'forEach(async ...)' selesai; D membaca 'status' basi dalam closure dan tidak membersihkan interval; E memakai 'key={index}' sehingga state DOM input bergeser saat item dihapus.
