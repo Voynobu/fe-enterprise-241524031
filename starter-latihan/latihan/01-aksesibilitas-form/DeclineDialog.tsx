@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { DECLINE_REASONS } from '@/domain/claim';
 import './gaya.css';
 
@@ -6,49 +6,112 @@ interface Props {
   onSubmit: (value: { reason: string; note: string }) => void;
 }
 
-// Bekerja dengan mouse... tapi coba pakai keyboard saja.
 export function DeclineDialog({ onSubmit }: Props) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
 
-  const submit = () => {
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const titleId = useId();
+  const reasonId = useId();
+  const noteId = useId();
+  const errorId = useId();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open && dialog && !dialog.hasAttribute('open')) {
+      dialog.showModal();
+    }
+  }, [open]);
+
+  const handleOpen = () => {
+    setReason('');
+    setNote('');
+    setError('');
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const closeDialog = () => {
+    dialogRef.current?.close();
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
     if (!reason) {
       setError('Alasan wajib dipilih');
       return;
     }
     onSubmit({ reason, note });
-    setOpen(false);
+    closeDialog();
   };
 
   return (
     <>
-      <div className="btn btn-danger" onClick={() => setOpen(true)}>
+      <button type="button" ref={triggerRef} className="btn btn-danger" onClick={handleOpen}>
         Decline
-      </div>
+      </button>
 
       {open && (
-        <div className="modal">
-          <div className="modal-title">Decline klaim</div>
+        <dialog ref={dialogRef} className="modal" aria-labelledby={titleId} onClose={handleClose}>
+          <h2 id={titleId} className="modal-title">
+            Decline klaim
+          </h2>
 
-          <select value={reason} onChange={e => setReason(e.target.value)}>
-            <option value="">Pilih alasan…</option>
-            {DECLINE_REASONS.map(r => (
-              <option key={r.value} value={r.value}>{r.label}</option>
-            ))}
-          </select>
-          {error && <div className="error">{error}</div>}
+          <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--space-3)' }}>
+            <label htmlFor={reasonId}>
+              Alasan
+              <select
+                id={reasonId}
+                value={reason}
+                onChange={e => {
+                  setReason(e.target.value);
+                  if (e.target.value) setError('');
+                }}
+                aria-invalid={error ? 'true' : undefined}
+                aria-describedby={error ? errorId : undefined}
+              >
+                <option value="">Pilih alasan…</option>
+                {DECLINE_REASONS.map(r => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {error && (
+              <div id={errorId} className="error" role="alert">
+                {error}
+              </div>
+            )}
 
-          <input placeholder="Catatan" value={note} onChange={e => setNote(e.target.value)} />
+            <label htmlFor={noteId}>
+              Catatan
+              <input
+                id={noteId}
+                placeholder="Catatan"
+                value={note}
+                onChange={e => setNote(e.target.value)}
+              />
+            </label>
 
-          <div className="modal-actions">
-            <button onClick={() => setOpen(false)}>Batal</button>
-            <div className="btn btn-danger" onClick={submit}>
-              Kirim
+            <div className="modal-actions">
+              <button type="button" className="btn" onClick={closeDialog}>
+                Batal
+              </button>
+              <button type="submit" className="btn btn-danger">
+                Kirim
+              </button>
             </div>
-          </div>
-        </div>
+          </form>
+        </dialog>
       )}
     </>
   );
