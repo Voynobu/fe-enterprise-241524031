@@ -4,50 +4,50 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 (`npm run laporan`). Pertanyaan lengkapnya ada di bagian *Refleksi* README setiap latihan.
 
 ## 01 Dialog Decline tanpa mouse
-- Tebakan awal:
+- Tebakan awal: Fokus Tab akan melewati '<div onClick>' karena 'div' tidak focusable, dan menekan Enter di kolom Catatan tidak menyubmit apa pun karena tidak berada di dalam '<form>'.
 - Skor Lighthouse sebelum / sesudah:
 - Refleksi:
 
 ## 02 Klinik CSS
-- Tebakan awal:
+- Tebakan awal: Kasus A disebabkan item flex/Grid yang tidak boleh menyusut di bawah lebar kontennya ('min-width: auto'), Kasus B karena 'overflow: hidden' + 'transform: translateZ(0)' pada '.card' membentuk stacking context dan memotong dropdown, dan Kasus C karena '.register' memakai 'overflow: hidden' tanpa batas tinggi untuk scroll.
 - Refleksi:
 
 ## 03 TypeScript strict + Zod
-- Tebakan awal:
+- Tebakan awal: Error akan muncul di formatSettlement saat runtime ketika membaca '.replace()' pada nilai 'null'/'undefined', dan TypeScript tidak memperingatkan karena 'http.get<any>' + 'as ClaimDetail' membungkam pemeriksaan tipe.
 - Refleksi:
 
 ## 04 Klinik bug JS/React
-- Tebakan awal:
+- Tebakan awal: A merender angka '0' dari '0 && ...'; B memutasi props 'claims' dengan '.sort()'; C langsung mengembalikan hasil sebelum 'forEach(async ...)' selesai; D membaca 'status' basi dalam closure dan tidak membersihkan interval; E memakai 'key={index}' sehingga state DOM input bergeser saat item dihapus.
 - Refleksi (A–E, satu kalimat per bug):
 
 ## 05 Filter ke URL
-- Tebakan awal:
+- Tebakan awal: Filter yang disimpan di 'useState' akan hilang saat user me-refresh halaman atau berpindah halaman lalu menekan tombol Back (serta tidak bisa dibagikan lewat link).
 - Refleksi:
 
 ## 06 Race condition pencarian polis
-- Tebakan awal:
+- Tebakan awal: Pencarian "a" yang lambat dikirim lebih dulu lalu "ab" yang cepat selesai duluan; ketika respons "a" akhirnya tiba belakangan, 'setResults' menimpa hasil "ab".
 - Refleksi:
 
 ## 07 Mutasi aman
-- Tebakan awal:
+- Tebakan awal: Memanggil 'crypto.randomUUID()' di dalam 'mutationFn' menghasilkan 'Idempotency-Key' baru setiap kali user mencoba ulang, sehingga backend menganggapnya sebagai transaksi baru.
 - Refleksi:
 
 ## 08 Query key & invalidation
-- Tebakan awal:
+- Tebakan awal: Karena 'queryKey' di 'register' tidak menyertakan 'filter', cache menganggap semua filter sebagai data yang sama; dan 'onSuccess' hanya memperbarui detail tanpa me-invalidate 'my-work' dan daftar klaim.
 - Refleksi:
 
 ## 09 Action bar dari allowedActions
-- Tebakan awal:
+- Tebakan awal: Tanpa 'Record<ClaimAction, ...>', tim front end baru tahu ada aksi baru setelah ada laporan bug dari user; dengan 'Record<ClaimAction, ...>', compiler TypeScript langsung memberi error begitu kontrak berubah.
 - Refleksi:
 
 ## 10 Empat state + error boundary
-- Tebakan awal:
+- Tebakan awal: Error render di 'TimelineTab' akan melempar pengecualian yang meng-unmount seluruh pohon komponen React sehingga seluruh halaman menjadi putih.
 - Refleksi:
 
 ## 11 Menulis test dialog Decline
-- Tebakan awal:
+- Tebakan awal: Jika test hanya mengecek teks pesan error muncul tanpa 'toHaveAccessibleDescription' dan pemeriksaan request, bug keterhubungan label/ARIA atau request yang tetap terkirim saat form tidak valid bisa lolos.
 - Refleksi:
 
 ## 12 Uang, ID, dan tanggal
-- Tebakan awal:
+- Tebakan awal: Bilangan bulat aman terbesar di JavaScript adalah 'Number.MAX_SAFE_INTEGER' ('9007199254740991'), dan 'new Date("2026-10-10")' berarti pukul '00:00:00' UTC.
 - Refleksi:
