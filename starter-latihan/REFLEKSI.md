@@ -6,7 +6,7 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 ## 01 Dialog Decline tanpa mouse
 - Tebakan awal: Fokus Tab akan melewati '<div onClick>' karena 'div' tidak focusable, dan menekan Enter di kolom Catatan tidak menyubmit apa pun karena tidak berada di dalam '<form>'.
 - Skor Lighthouse sebelum / sesudah:
-- Refleksi:
+- Refleksi: Memakai '<div onClick>' menghilangkan fokus Tab/keyboard, aktivasi via Enter/Spasi, dan peran semantik 'button' bagi screen reader. Tombol "Batal" sempat menyubmit form karena di dalam '<form>', '<button>' tanpa 'type' otomatis menjadi 'type="submit"', sehingga harus diberi 'type="button"'.
 
 ## 02 Klinik CSS
 - Tebakan awal: Kasus A disebabkan item flex/Grid yang tidak boleh menyusut di bawah lebar kontennya ('min-width: auto'), Kasus B karena 'overflow: hidden' + 'transform: translateZ(0)' pada '.card' membentuk stacking context dan memotong dropdown, dan Kasus C karena '.register' memakai 'overflow: hidden' tanpa batas tinggi untuk scroll.
