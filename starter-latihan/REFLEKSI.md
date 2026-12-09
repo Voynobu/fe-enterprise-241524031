@@ -18,11 +18,16 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 
 ## 04 Klinik bug JS/React
 - Tebakan awal: A merender angka '0' dari '0 && ...'; B memutasi props 'claims' dengan '.sort()'; C langsung mengembalikan hasil sebelum 'forEach(async ...)' selesai; D membaca 'status' basi dalam closure dan tidak membersihkan interval; E memakai 'key={index}' sehingga state DOM input bergeser saat item dihapus.
-- Refleksi (A–E, satu kalimat per bug):
+- Refleksi (A–E, satu kalimat per bug): - - A: Ekspresi 'count && <JSX />' bernilai '0' saat 'count === 0' dan React merender angka '0', sehingga kondisinya harus 'count > 0'.
+  - B: 'Array.prototype.sort' mengurutkan array di tempat (mutasi), jadi harus disalin dulu dengan '[...claims].sort(...)' agar props milik komponen lain tidak berubah.
+  - C: 'Array.prototype.forEach' tidak menunggu callback 'async', sehingga fungsi harus memakai 'await Promise.allSettled(files.map(...))' sebelum menghitung hasil.
+  - D: Callback 'setInterval' menangkap 'status' awal yang selalu 'RUNNING' akibat dependency array kosong dan tidak ada cleanup 'clearInterval', sehingga pengecekan harus memakai hasil `getStatus` terbaru serta mengembalikan fungsi cleanup.
+  - E: Memakai 'key={index}' membuat React mengaitkan input yang diketik ke posisi indeks bukan identitas dokumen, sehingga 'key' harus menggunakan 'doc.id' yang unik dan stabil.
+
 
 ## 05 Filter ke URL
 - Tebakan awal: Filter yang disimpan di 'useState' akan hilang saat user me-refresh halaman atau berpindah halaman lalu menekan tombol Back (serta tidak bisa dibagikan lewat link).
-- Refleksi:
+- Refleksi: Menyimpan filter di `useState` membuat filter hilang saat refresh/navigasi Back dan tidak memungkinkan URL dibagikan ke rekan kerja. Menyimpan `status` dan `q` di URL lewat `useSearchParams` menjadikannya satu sumber kebenaran yang bertahan di history browser dan siap dibagikan.
 
 ## 06 Race condition pencarian polis
 - Tebakan awal: Pencarian "a" yang lambat dikirim lebih dulu lalu "ab" yang cepat selesai duluan; ketika respons "a" akhirnya tiba belakangan, 'setResults' menimpa hasil "ab".
