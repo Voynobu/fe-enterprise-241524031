@@ -10,7 +10,7 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 
 ## 02 Klinik CSS
 - Tebakan awal: Kasus A disebabkan item flex/Grid yang tidak boleh menyusut di bawah lebar kontennya ('min-width: auto'), Kasus B karena 'overflow: hidden' + 'transform: translateZ(0)' pada '.card' membentuk stacking context dan memotong dropdown, dan Kasus C karena '.register' memakai 'overflow: hidden' tanpa batas tinggi untuk scroll.
-- Refleksi:
+- Refleksi: Elipsis tidak bekerja di baris flex karena item flex ('.cf-meta') punya 'min-width: auto' secara default sehingga menolak menyusut sampai 'min-width: 0' dan 'minmax(0, 1fr)' diberikan. 'z-index: 99999' tetap kalah karena 'transform: translateZ(0)' pada '.card' menciptakan stacking context baru dan 'overflow: hidden' memotong elemen anak yang keluar dari batas kartu.
 
 ## 03 TypeScript strict + Zod
 - Tebakan awal: Error akan muncul di formatSettlement saat runtime ketika membaca '.replace()' pada nilai 'null'/'undefined', dan TypeScript tidak memperingatkan karena 'http.get<any>' + 'as ClaimDetail' membungkam pemeriksaan tipe.
