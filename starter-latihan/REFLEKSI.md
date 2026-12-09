@@ -31,11 +31,11 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 
 ## 06 Race condition pencarian polis
 - Tebakan awal: Pencarian "a" yang lambat dikirim lebih dulu lalu "ab" yang cepat selesai duluan; ketika respons "a" akhirnya tiba belakangan, 'setResults' menimpa hasil "ab".
-- Refleksi:
+- Refleksi: Hasil usang bisa menimpa hasil terbaru karena respons jaringan datang tidak berurutan (out-of-order) saat query lebih singkat berjalan lebih lambat. Dua perbaikannya adalah debouncing (`DEBOUNCE_MS = 300`) untuk mengurangi request berlebih dan membatalkan request sebelumnya lewat `AbortController` di cleanup `useEffect`.
 
 ## 07 Mutasi aman
 - Tebakan awal: Memanggil 'crypto.randomUUID()' di dalam 'mutationFn' menghasilkan 'Idempotency-Key' baru setiap kali user mencoba ulang, sehingga backend menganggapnya sebagai transaksi baru.
-- Refleksi:
+- Refleksi: Menonaktifkan tombol saat `isPending` hanya mencegah klik ganda pada request yang sedang berjalan, tetapi tidak melindungi dari retry setelah koneksi putus; `Idempotency-Key` yang disimpan di `useRef` (dan baru di-reset saat sukses) serta header `If-Match` menjaga agar retry tidak menjadi aksi ganda dan konflik versi 409 terdeteksi.
 
 ## 08 Query key & invalidation
 - Tebakan awal: Karena 'queryKey' di 'register' tidak menyertakan 'filter', cache menganggap semua filter sebagai data yang sama; dan 'onSuccess' hanya memperbarui detail tanpa me-invalidate 'my-work' dan daftar klaim.
