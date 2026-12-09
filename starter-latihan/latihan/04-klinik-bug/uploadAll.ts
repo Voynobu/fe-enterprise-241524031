@@ -10,12 +10,13 @@ export async function uploadAll(
 ): Promise<UploadResult> {
   const succeeded: string[] = [];
   const failed: string[] = [];
-  files.forEach(async file => {
-    try {
-      await upload(file);
-      succeeded.push(file.name);
-    } catch {
-      failed.push(file.name);
+  const results = await Promise.allSettled(files.map(file => upload(file)));
+  results.forEach((result, index) => {
+    const name = files[index]!.name;
+    if (result.status === 'fulfilled') {
+      succeeded.push(name);
+    } else {
+      failed.push(name);
     }
   });
   return { succeeded, failed };
