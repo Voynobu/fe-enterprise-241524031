@@ -1,11 +1,24 @@
 import { useQuery } from '@tanstack/react-query';
 import { getDocuments } from '@/api/claims';
+import { ApiError } from '@/api/http';
 
 export function DocumentsTab({ claimId }: { claimId: string }) {
   const docs = useQuery({ queryKey: ['claims', 'documents', claimId], queryFn: ({ signal }) => getDocuments(claimId, signal) });
+
+  if (docs.isPending) return <p>Memuat…</p>;
+  if (docs.isError) {
+    const requestId = docs.error instanceof ApiError ? docs.error.requestId : undefined;
+    return (
+      <p role="alert">
+        Gagal memuat dokumen.{requestId ? ` Request ID: ${requestId}` : ''}
+      </p>
+    );
+  }
+  if (docs.data.length === 0) return <p>Belum ada dokumen</p>;
+
   return (
     <ul>
-      {docs.data?.map(d => (
+      {docs.data.map(d => (
         <li key={d.id}>{d.name}</li>
       ))}
     </ul>
