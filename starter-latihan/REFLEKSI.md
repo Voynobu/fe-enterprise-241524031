@@ -39,20 +39,20 @@ Isi bagian setiap latihan yang kamu kerjakan, cukup 1–2 kalimat per poin. File
 
 ## 08 Query key & invalidation
 - Tebakan awal: Karena 'queryKey' di 'register' tidak menyertakan 'filter', cache menganggap semua filter sebagai data yang sama; dan 'onSuccess' hanya memperbarui detail tanpa me-invalidate 'my-work' dan daftar klaim.
-- Refleksi:
+- Refleksi: Setelah decline, detail sudah diperbarui oleh `setQueryData`, tetapi daftar `My Work` dan `Claims Register` tetap menampilkan cache lama karena `invalidateQueries` untuk `['claims']` dan `['my-work']` terlewat dipanggil saat mutasi berhasil.
 
 ## 09 Action bar dari allowedActions
 - Tebakan awal: Tanpa 'Record<ClaimAction, ...>', tim front end baru tahu ada aksi baru setelah ada laporan bug dari user; dengan 'Record<ClaimAction, ...>', compiler TypeScript langsung memberi error begitu kontrak berubah.
-- Refleksi:
+- Refleksi: Front end tidak perlu diubah ketika admin menaikkan limit Supervisor karena seluruh aturan otorisasi dan workflow dihitung di backend lalu dikirim lewat `allowedActions`, sehingga front end cukup merender tombol sesuai daftar tersebut.
 
 ## 10 Empat state + error boundary
 - Tebakan awal: Error render di 'TimelineTab' akan melempar pengecualian yang meng-unmount seluruh pohon komponen React sehingga seluruh halaman menjadi putih.
-- Refleksi:
+- Refleksi: Layar putih terjadi karena error render yang tidak tertangkap di satu tab menjatuhkan seluruh aplikasi React, yang dapat dicegah dengan membungkus setiap panel tab memakai `TabErrorBoundary` (`key={tab}`). Menampilkan `requestId` dari `ApiError` pada pesan error membantu tim support langsung melacak log request terkait di server tanpa menebak-nebak.
 
 ## 11 Menulis test dialog Decline
 - Tebakan awal: Jika test hanya mengecek teks pesan error muncul tanpa 'toHaveAccessibleDescription' dan pemeriksaan request, bug keterhubungan label/ARIA atau request yang tetap terkirim saat form tidak valid bisa lolos.
-- Refleksi:
+- Refleksi: Mencari tombol lewat `getByRole` memastikan aksesibilitas (peran dan nama yang terbaca screen reader) ikut teruji dan tidak rapuh terhadap perubahan class CSS. Mutant seperti `key-baru-tiap-klik` paling penting diuji lewat skenario retry setelah error jaringan untuk memastikan `Idempotency-Key` tetap sama di antara percobaan ulang.
 
 ## 12 Uang, ID, dan tanggal
 - Tebakan awal: Bilangan bulat aman terbesar di JavaScript adalah 'Number.MAX_SAFE_INTEGER' ('9007199254740991'), dan 'new Date("2026-10-10")' berarti pukul '00:00:00' UTC.
-- Refleksi:
+- Refleksi: `new Date("2026-10-10")` ditafsirkan sebagai tengah malam UTC, sehingga saat diformat di zona waktu lebih barat seperti New York (UTC-4) waktunya bergeser mundur menjadi 9 Oktober. Perhitungan uang sebaiknya dilakukan di backend karena angka desimal/besar di JavaScript rentan kehilangan presisi floating-point dan agar aturan bisnis tetap tunggal di server.
